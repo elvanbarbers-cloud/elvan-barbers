@@ -1,0 +1,23 @@
+[
+  {
+    "id": "promo-diseno",
+    "titulo": "Diseño + fade",
+    "detalle": "Líneas, mohicano o freestyle con degradado. Consulta la promo vigente por WhatsApp.",
+    "etiqueta": "Promo TikTok",
+    "activa": true
+  },
+  {
+    "id": "promo-nino",
+    "titulo": "Corte niño",
+    "detalle": "Mullet clásico y estilos kids. Pregunta la promoción del día.",
+    "etiqueta": "Kids",
+    "activa": true
+  },
+  {
+    "id": "promo-platinado",
+    "titulo": "Platinado global",
+    "detalle": "Cambio de look con acabado de estudio. Reserva y confirma el precio por WhatsApp.",
+    "etiqueta": "Color",
+    "activa": true
+  }
+]

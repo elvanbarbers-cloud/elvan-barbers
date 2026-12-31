@@ -1,0 +1,22 @@
+{
+  "name": "elvan-barbers",
+  "version": "1.0.0",
+  "description": "Sitio web oficial de ELVAN BARBER'S — Art & Style, Cusco",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "barberia",
+    "cusco",
+    "elvan"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

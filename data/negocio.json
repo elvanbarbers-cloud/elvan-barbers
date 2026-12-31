@@ -1,0 +1,20 @@
+{
+  "nombre": "ELVAN BARBER'S",
+  "slogan": "Art & Style",
+  "frase": "Donde el ritmo se vuelve corte.",
+  "telefono": "918976196",
+  "telefonoIntl": "51918976196",
+  "whatsapp": "https://wa.me/51918976196",
+  "direccion": "Av. La Cultura, paradero San Juan, carril de subida",
+  "direccionLarga": "Paradero San Juan, Prolongación Av. de la Cultura 197B, San Jerónimo, Cusco",
+  "ciudad": "Cusco, Perú",
+  "horario": "Todos los días · 8:30 a.m. – 9:30 p.m.",
+  "instagram": "https://www.instagram.com/elvanbarbers",
+  "tiktok": "https://www.tiktok.com/@elvan.barbers",
+  "maps": "https://www.google.com/maps/search/?api=1&query=-13.545667,-71.891617",
+  "email": "elvanbarbers@gmail.com",
+  "coords": {
+    "lat": -13.545667,
+    "lng": -71.891617
+  }
+}

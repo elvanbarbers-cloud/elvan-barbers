@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRM ELVAN BARBER'S</title>
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <section class="login" id="loginView">
+    <form id="loginForm" class="login-card">
+      <img src="/img/logo.jpg" alt="ELVAN BARBER'S" />
+      <h1>CRM privado</h1>
+      <p>Solo entra el correo del local. Ningún otro correo tiene acceso.</p>
+      <label>Correo <input type="email" name="email" required placeholder="correo del local" /></label>
+      <label>Clave <input type="password" name="password" required placeholder="Clave de acceso" /></label>
+      <button type="submit">Entrar</button>
+      <p class="msg" id="loginMsg"></p>
+    </form>
+  </section>
+
+  <section class="panel" id="panelView" hidden>
+    <header>
+      <div>
+        <strong>ELVAN BARBER'S · Control total</strong>
+        <span id="adminEmail"></span>
+      </div>
+      <button id="logoutBtn" type="button">Salir</button>
+    </header>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="grid">
+      <article>
+        <h2>Reservas</h2>
+        <form id="reservaForm" class="promo-form">
+          <input name="nombre" placeholder="Nombre" required />
+          <input name="telefono" placeholder="Teléfono" required />
+          <input name="servicio" placeholder="Servicio" required />
+          <input name="fecha" type="date" required />
+          <input name="hora" type="time" required />
+          <button type="submit">Agregar reserva</button>
+        </form>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Cliente</th>
+                <th>Servicio</th>
+                <th>Fecha</th>
+                <th>Nota</th>
+                <th>Estado</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody id="reservasBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article>
+        <h2>Disponibilidad</h2>
+        <p class="muted" id="slotsHoy"></p>
+        <form id="agendaForm" class="promo-form">
+          <label>Duración de cita (min) <input name="duracionMin" type="number" min="20" max="90" /></label>
+          <div id="diasAgenda" class="dias"></div>
+          <button type="submit">Guardar horarios</button>
+        </form>
+        <form id="bloqueoForm" class="promo-form">
+          <input name="fecha" type="date" required />
+          <input name="hora" type="time" />
+          <input name="motivo" placeholder="Motivo. Vacío en hora = día completo" />
+          <button type="submit">Bloquear horario</button>
+        </form>
+        <div id="bloqueoList" class="promo-list"></div>
+      </article>
+    </div>
+
+    <article>
+      <h2>Datos del local</h2>
+      <p class="muted">Estos datos salen en la web, el WhatsApp y la ubicación.</p>
+      <form id="negocioForm" class="promo-form negocio-form">
+        <input name="nombre" placeholder="Nombre" required />
+        <input name="slogan" placeholder="Slogan" />
+        <input name="frase" placeholder="Frase" />
+        <input name="telefono" placeholder="Teléfono 9 dígitos" required />
+        <input name="horario" placeholder="Horario visible" />
+        <input name="direccion" placeholder="Dirección corta" />
+        <input name="direccionLarga" placeholder="Dirección completa" />
+        <input name="ciudad" placeholder="Ciudad" />
+        <input name="instagram" placeholder="Instagram" />
+        <input name="tiktok" placeholder="TikTok" />
+        <button type="submit">Guardar datos del local</button>
+      </form>
+      <p class="msg" id="negocioMsg"></p>
+    </article>
+
+    <div class="grid">
+      <article>
+        <h2>Clientes</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Cliente</th><th>Teléfono</th><th>Citas</th><th>Última</th></tr>
+            </thead>
+            <tbody id="clientesBody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article>
+        <h2>Promociones</h2>
+        <form id="promoForm" class="promo-form">
+          <input name="titulo" placeholder="Título" required />
+          <input name="etiqueta" placeholder="Etiqueta" />
+          <textarea name="detalle" placeholder="Detalle" required></textarea>
+          <button type="submit">Crear promoción</button>
+        </form>
+        <div id="promoList" class="promo-list"></div>
+      </article>
+    </div>
+  </section>
+
+  <script src="/js/admin.js"></script>
+</body>
+</html>

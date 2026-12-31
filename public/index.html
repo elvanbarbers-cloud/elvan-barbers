@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELVAN BARBER'S | Art & Style · Cusco</title>
+  <meta name="description" content="ELVAN BARBER'S en Cusco. Fades, diseños, promociones y reserva por WhatsApp. Av. La Cultura, paradero San Juan." />
+  <meta name="theme-color" content="#070501" />
+  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <img src="/img/logo.jpg" alt="" class="loader-logo" />
+    <p>ELVAN BARBER'S</p>
+  </div>
+
+  <canvas id="particles"></canvas>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="grain"></div>
+
+  <header class="nav" id="nav">
+    <a href="#inicio" class="nav-brand">
+      <img src="/img/logo.jpg" alt="Logo ELVAN BARBER'S" />
+      <span>ELVAN <em>BARBER'S</em></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#estudio">Estudio</a>
+      <a href="#cortes">Cortes</a>
+      <a href="#promos">Promos</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#galeria">Galería</a>
+      <a href="#reserva">Reserva</a>
+      <a href="#ubicacion">Ubicación</a>
+    </nav>
+    <a class="btn btn-gold nav-cta" href="#reserva">Reservar</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-video">
+        <video autoplay muted loop playsinline poster="/img/work-04.jpg">
+          <source src="/video/shop.mp4" type="video/mp4" />
+        </video>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-frame"></div>
+      <div class="hero-content">
+        <p class="eyebrow reveal">Cusco · San Jerónimo · Art & Style</p>
+        <h1 class="hero-title">
+          <span class="line"><span>ELVAN</span></span>
+          <span class="line gold"><span>BARBER'S</span></span>
+        </h1>
+        <p class="hero-lead reveal" id="heroFrase">Donde el ritmo se vuelve corte. Video, precisión y un look que se nota desde la primera toma.</p>
+        <div class="hero-actions reveal">
+          <a class="btn btn-gold" href="#reserva">Reservar por WhatsApp</a>
+          <a class="btn btn-ghost" href="#cortes">Ver cómo queda el corte</a>
+        </div>
+        <div class="hero-meta reveal">
+          <div><strong id="heroHorario">8:30 – 21:30</strong><span id="heroDias">Todos los días</span></div>
+          <div><strong id="heroTelefono">918 976 196</strong><span>WhatsApp directo</span></div>
+          <div><strong id="estadoLocal">Abierto hoy</strong><span>Paradero San Juan</span></div>
+        </div>
+      </div>
+      <aside class="game-menu">
+        <p>MENÚ ELVAN</p>
+        <a href="#cortes"><span>01</span> Elegir corte</a>
+        <a href="#promos"><span>02</span> Promociones</a>
+        <a href="#reserva"><span>03</span> Reservar cita</a>
+        <a href="#galeria"><span>04</span> Galería 3D</a>
+        <a data-wa href="https://wa.me/51918976196" target="_blank" rel="noopener"><span>05</span> WhatsApp</a>
+      </aside>
+      <div class="scroll-hint">SCROLL</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FADE</span><span>DISEÑO</span><span>PROMO</span><span>WHATSAPP</span><span>PLATINADO</span><span>MULLET</span><span>BARBA</span>
+        <span>FADE</span><span>DISEÑO</span><span>PROMO</span><span>WHATSAPP</span><span>PLATINADO</span><span>MULLET</span><span>BARBA</span>
+      </div>
+    </div>
+
+    <section class="section reel">
+      <div class="section-head reveal">
+        <p class="eyebrow">Cinemática</p>
+        <h2>El corte se mueve como en TikTok.</h2>
+      </div>
+      <div class="reel-track" id="reelTrack">
+        <article class="reel-card tilt">
+          <video autoplay muted loop playsinline poster="/img/fade.jpg"><source src="/video/hero.mp4" type="video/mp4"></video>
+          <span>Fade en vivo</span>
+        </article>
+        <article class="reel-card tilt">
+          <video autoplay muted loop playsinline poster="/img/tools.jpg"><source src="/video/cut.mp4" type="video/mp4"></video>
+          <span>Tijera y detalle</span>
+        </article>
+        <article class="reel-card tilt">
+          <video autoplay muted loop playsinline poster="/img/interior.jpg"><source src="/video/clipper.mp4" type="video/mp4"></video>
+          <span>Máquina y textura</span>
+        </article>
+        <article class="reel-card tilt">
+          <video autoplay muted loop playsinline poster="/img/beard.jpg"><source src="/video/trim.mp4" type="video/mp4"></video>
+          <span>Acabado limpio</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section estudio" id="estudio">
+      <div class="section-head reveal">
+        <p class="eyebrow">El estudio</p>
+        <h2>Arte, ritmo y precisión en cada silla.</h2>
+      </div>
+      <div class="estudio-grid">
+        <figure class="estudio-photo tilt reveal">
+          <img src="/img/work-04.jpg" alt="Diseño en mohicano en ELVAN BARBER'S" />
+        </figure>
+        <div class="estudio-copy reveal">
+          <p id="estudioCopy">ELVAN BARBER'S trabaja fades, diseños, barba, cortes de niño y platinado en Av. La Cultura, paradero San Juan, carril de subida.</p>
+          <p>La experiencia ahora sigue el ritmo de sus videos: eliges promo o servicio, reservas y el mensaje llega directo al WhatsApp del local.</p>
+          <ul class="ticks">
+            <li>Fades y texturas actuales</li>
+            <li>Diseños personalizados</li>
+            <li>Promociones activas</li>
+            <li>Reserva guiada por WhatsApp</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cortes" id="cortes">
+      <div class="section-head reveal">
+        <p class="eyebrow">Haircut select</p>
+        <h2>Elige el corte y mira cómo queda.</h2>
+        <p class="section-sub">Clásico + los 10 cortes más pedidos en Perú. Toca uno y el look cambia al instante.</p>
+      </div>
+      <div class="cut-stage reveal">
+        <aside class="cut-menu" id="cutMenu"></aside>
+        <div class="cut-preview">
+          <img id="cutImage" src="/img/cortes/corte-clasico.jpg" alt="Vista previa del corte clásico" />
+          <div class="cut-flash" id="cutFlash"></div>
+          <div class="cut-caption">
+            <span id="cutTag">01 · CLÁSICO</span>
+            <h3 id="cutName">Corte clásico</h3>
+            <p id="cutDetail">Tijera, perfil limpio y acabado prolijo.</p>
+            <button class="btn btn-gold" type="button" id="cutBook">Reservar este corte</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section promos" id="promos">
+      <div class="section-head reveal">
+        <p class="eyebrow">Promociones</p>
+        <h2>Entra por la promo. Sal ready.</h2>
+      </div>
+      <div class="promo-grid" id="promoGrid"></div>
+    </section>
+
+    <section class="section servicios" id="servicios">
+      <div class="section-head reveal">
+        <p class="eyebrow">Carta</p>
+        <h2>Elige el corte. Nosotros ponemos el pulso.</h2>
+        <p class="section-sub">Los precios se confirman por WhatsApp según el estilo y la promoción vigente.</p>
+      </div>
+      <div class="service-grid" id="serviceGrid"></div>
+    </section>
+
+    <section class="section galeria" id="galeria">
+      <div class="section-head reveal">
+        <p class="eyebrow">Trabajos reales</p>
+        <h2>Lo que sale de la silla.</h2>
+      </div>
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </section>
+
+    <section class="section reserva" id="reserva">
+      <div class="section-head reveal">
+        <p class="eyebrow">Agenda WhatsApp</p>
+        <h2>Una cita tan simple como un chat.</h2>
+        <p class="section-sub">Eliges corte, día y horario libre. El mensaje sale listo al WhatsApp del local.</p>
+      </div>
+      <div class="booking chat-booking">
+        <div class="wa-phone chat-phone">
+          <div class="wa-head">ELVAN BARBER'S · en línea</div>
+          <div class="chat-log" id="chatLog"></div>
+          <div class="chat-actions" id="chatActions"></div>
+          <p class="form-msg" id="formMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ubicacion" id="ubicacion">
+      <div class="section-head reveal">
+        <p class="eyebrow">Visítanos</p>
+        <h2 id="ubicacionTitulo">Paradero San Juan, carril de subida.</h2>
+      </div>
+      <div class="ubicacion-grid">
+        <div class="ubicacion-card reveal">
+          <h3 id="locNombre">ELVAN BARBER'S</h3>
+          <p id="locDireccion">Av. La Cultura, paradero San Juan, carril de subida<br />San Jerónimo, Cusco, Perú</p>
+          <ul>
+            <li><strong>Horario</strong> <span id="locHorario">Todos los días · 8:30 a.m. – 9:30 p.m.</span></li>
+            <li><strong>Teléfono</strong> <a id="locTelefono" href="tel:+51918976196">918 976 196</a></li>
+            <li><strong>TikTok</strong> <a id="locTiktok" href="https://www.tiktok.com/@elvan.barbers" target="_blank" rel="noopener">@elvan.barbers</a></li>
+            <li><strong>Instagram</strong> <a id="locInstagram" href="https://www.instagram.com/elvanbarbers" target="_blank" rel="noopener">@elvanbarbers</a></li>
+          </ul>
+          <a class="btn btn-gold" id="locMaps" href="https://www.google.com/maps/search/?api=1&query=-13.545667,-71.891617" target="_blank" rel="noopener">Abrir en Maps</a>
+        </div>
+        <div class="map-frame reveal">
+          <iframe id="locMapa" title="Mapa de ELVAN BARBER'S" src="https://maps.google.com/maps?q=-13.545667,-71.891617&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <img src="/img/logo.jpg" alt="" />
+      <div>
+        <strong id="footerNombre">ELVAN BARBER'S</strong>
+        <span id="footerSlogan">Art & Style · Cusco</span>
+      </div>
+    </div>
+    <p id="footerFrase">Donde el ritmo se vuelve corte.</p>
+    <div class="footer-links">
+      <a id="footerTiktok" href="https://www.tiktok.com/@elvan.barbers" target="_blank" rel="noopener">TikTok</a>
+      <a id="footerInstagram" href="https://www.instagram.com/elvanbarbers" target="_blank" rel="noopener">Instagram</a>
+      <a data-wa href="https://wa.me/51918976196" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </footer>
+
+  <a class="wa-float" data-wa href="https://wa.me/51918976196" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button>
+    <img id="lightboxImg" alt="" />
+    <p id="lightboxCap"></p>
+  </div>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>
