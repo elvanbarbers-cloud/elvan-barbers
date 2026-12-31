@@ -3,20 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var host = location.hostname || "";
+      var first = (location.pathname.split("/").filter(Boolean)[0] || "");
+      var base = (/\.github\.io$/i.test(host) && first === "elvan-barbers") ? "/elvan-barbers/" : "/";
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
   <title>ELVAN BARBER'S | Art & Style · Cusco</title>
   <meta name="description" content="ELVAN BARBER'S en Cusco. Fades, diseños, promociones y reserva por WhatsApp. Av. La Cultura, paradero San Juan." />
   <meta name="theme-color" content="#070501" />
-  <link rel="icon" href="/img/logo.jpg" />
+  <link rel="icon" href="img/logo.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=pages1" />
 </head>
 <body>
   <div class="loader" id="loader">
     <div class="loader-ring"></div>
-    <img src="/img/logo.jpg" alt="" class="loader-logo" />
+    <img src="img/logo.jpg" alt="" class="loader-logo" />
     <p>ELVAN BARBER'S</p>
+  </div>
+
+  <div class="bg-stage" id="bgStage" aria-hidden="true">
+    <video class="bg-video on" data-bg="shop" muted loop playsinline autoplay poster="img/interior.jpg">
+      <source src="video/barber-4k.mp4" type="video/mp4" />
+    </video>
+    <video class="bg-video" data-bg="hero" muted loop playsinline preload="metadata" poster="img/fade.jpg">
+      <source src="video/hero.mp4" type="video/mp4" />
+    </video>
+    <video class="bg-video" data-bg="cut" muted loop playsinline preload="metadata" poster="img/tools.jpg">
+      <source src="video/cut.mp4" type="video/mp4" />
+    </video>
+    <video class="bg-video" data-bg="clipper" muted loop playsinline preload="metadata" poster="img/interior.jpg">
+      <source src="video/clipper.mp4" type="video/mp4" />
+    </video>
+    <video class="bg-video" data-bg="trim" muted loop playsinline preload="metadata" poster="img/beard.jpg">
+      <source src="video/trim.mp4" type="video/mp4" />
+    </video>
+    <video class="bg-video" data-bg="mix" muted loop playsinline preload="metadata" poster="img/work-08.jpg">
+      <source src="video/mixkit2.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-shade"></div>
   </div>
 
   <canvas id="particles"></canvas>
@@ -26,7 +56,7 @@
 
   <header class="nav" id="nav">
     <a href="#inicio" class="nav-brand">
-      <img src="/img/logo.jpg" alt="Logo ELVAN BARBER'S" />
+      <img src="img/logo.jpg" alt="Logo ELVAN BARBER'S" />
       <span>ELVAN <em>BARBER'S</em></span>
     </a>
     <nav class="nav-links" id="navLinks">
@@ -36,6 +66,8 @@
       <a href="#servicios">Servicios</a>
       <a href="#galeria">Galería</a>
       <a href="#reserva">Reserva</a>
+      <a href="qr.html">QR</a>
+      <a href="#faq">FAQ</a>
       <a href="#ubicacion">Ubicación</a>
     </nav>
     <a class="btn btn-gold nav-cta" href="#reserva">Reservar</a>
@@ -43,41 +75,47 @@
   </header>
 
   <main>
-    <section class="hero" id="inicio">
-      <div class="hero-video">
-        <video autoplay muted loop playsinline poster="/img/work-04.jpg">
-          <source src="/video/shop.mp4" type="video/mp4" />
-        </video>
-      </div>
+    <section class="hero" id="inicio" data-bg="shop">
       <div class="hero-overlay"></div>
       <div class="hero-frame"></div>
+      <div class="hero-chair" id="heroChair">
+        <h1 class="hero-title chair-title">
+          <span class="chair-word chair-word-back">ELVAN</span>
+          <span class="chair-stage" id="chairStage" role="img" aria-label="Silla de barbero 3D que gira en tiempo real"></span>
+          <span class="chair-word chair-word-front">BARBER'S</span>
+        </h1>
+        <p class="chair-hint">Mueve el cursor o arrastra la silla</p>
+      </div>
       <div class="hero-content">
         <p class="eyebrow reveal">Cusco · San Jerónimo · Art & Style</p>
-        <h1 class="hero-title">
-          <span class="line"><span>ELVAN</span></span>
-          <span class="line gold"><span>BARBER'S</span></span>
-        </h1>
-        <p class="hero-lead reveal" id="heroFrase">Donde el ritmo se vuelve corte. Video, precisión y un look que se nota desde la primera toma.</p>
+        <p class="hero-lead reveal" id="heroFrase">Donde el ritmo se vuelve corte. Sin cola. Sin llamada. Solo un look nítido.</p>
         <div class="hero-actions reveal">
           <a class="btn btn-gold" href="#reserva">Reservar por WhatsApp</a>
-          <a class="btn btn-ghost" href="#cortes">Ver cómo queda el corte</a>
+          <a class="btn btn-ghost" href="#cortes">Elegir corte</a>
         </div>
         <div class="hero-meta reveal">
           <div><strong id="heroHorario">8:30 – 21:30</strong><span id="heroDias">Todos los días</span></div>
           <div><strong id="heroTelefono">918 976 196</strong><span>WhatsApp directo</span></div>
           <div><strong id="estadoLocal">Abierto hoy</strong><span>Paradero San Juan</span></div>
+          <div><strong>4.8 ★</strong><span>Clientes en Cusco</span></div>
         </div>
       </div>
       <aside class="game-menu">
         <p>MENÚ ELVAN</p>
         <a href="#cortes"><span>01</span> Elegir corte</a>
-        <a href="#promos"><span>02</span> Promociones</a>
+        <a href="#promos"><span>02</span> Promos de todo</a>
         <a href="#reserva"><span>03</span> Reservar cita</a>
-        <a href="#galeria"><span>04</span> Galería 3D</a>
-        <a data-wa href="https://wa.me/51918976196" target="_blank" rel="noopener"><span>05</span> WhatsApp</a>
+        <a href="#orbit3d"><span>04</span> Máquinas 3D</a>
+        <a href="qr.html"><span>05</span> QR de cada corte</a>
       </aside>
       <div class="scroll-hint">SCROLL</div>
     </section>
+
+    <div class="promo-banner" id="promoBanner">
+      <strong>PROMOS ACTIVAS</strong>
+      <span id="promoBannerText">Cortes, fades, barba, niño, platinado y combos. Confirma por WhatsApp.</span>
+      <a href="#promos">Ver catálogo</a>
+    </div>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
@@ -86,39 +124,56 @@
       </div>
     </div>
 
-    <section class="section reel">
-      <div class="section-head reveal">
-        <p class="eyebrow">Cinemática</p>
-        <h2>El corte se mueve como en TikTok.</h2>
+    <section class="section trust" data-bg="shop">
+      <div class="trust-grid">
+        <article class="reveal"><strong>4.8</strong><span>Valoración de clientes</span></article>
+        <article class="reveal"><strong>11</strong><span>Cortes para elegir</span></article>
+        <article class="reveal"><strong>16</strong><span>Promos del catálogo</span></article>
+        <article class="reveal"><strong>WA</strong><span>Reserva directa al local</span></article>
       </div>
-      <div class="reel-track" id="reelTrack">
-        <article class="reel-card tilt">
-          <video autoplay muted loop playsinline poster="/img/fade.jpg"><source src="/video/hero.mp4" type="video/mp4"></video>
-          <span>Fade en vivo</span>
+    </section>
+
+    <section class="section orbit machines" id="orbit3d" data-bg="clipper">
+      <div class="section-head reveal">
+        <p class="eyebrow">Máquinas de corte</p>
+        <h2>Mira las máquinas de corte en 3D 360.</h2>
+        <p class="section-sub">Shaver, clipper y trimmer giran como la silla. Mueve el cursor o arrastra para verlas por todos lados.</p>
+      </div>
+      <div class="machine-picks reveal" id="machinePicks">
+        <button type="button" class="on" data-machine="all">Las 3 máquinas</button>
+        <button type="button" data-machine="shaver">Shaver</button>
+        <button type="button" data-machine="clipper">Máquina de corte</button>
+        <button type="button" data-machine="trimmer">Trimmer</button>
+      </div>
+      <div class="machine-3d-wrap reveal">
+        <div class="machine-stage" id="machineStage" role="img" aria-label="Máquinas de corte 3D que giran 360 grados"></div>
+        <p class="machine-3d-hint">Mueve el cursor o arrastra las máquinas</p>
+        <h3 class="machine-3d-title" id="machine3dTitle">Kit de máquinas 3D</h3>
+      </div>
+      <div class="machine-hero reveal">
+        <article class="machine-hero-card">
+          <img src="img/maquina-kit.jpg" alt="Máquina de corte roja y trimmer dorado" />
+          <div><span>01</span><strong>Máquina de corte</strong></div>
         </article>
-        <article class="reel-card tilt">
-          <video autoplay muted loop playsinline poster="/img/tools.jpg"><source src="/video/cut.mp4" type="video/mp4"></video>
-          <span>Tijera y detalle</span>
+        <article class="machine-hero-card">
+          <img src="img/maquina-clipper.jpg" alt="Clipper y detailer sobre la estación" />
+          <div><span>02</span><strong>Clipper y detailer</strong></div>
         </article>
-        <article class="reel-card tilt">
-          <video autoplay muted loop playsinline poster="/img/interior.jpg"><source src="/video/clipper.mp4" type="video/mp4"></video>
-          <span>Máquina y textura</span>
-        </article>
-        <article class="reel-card tilt">
-          <video autoplay muted loop playsinline poster="/img/beard.jpg"><source src="/video/trim.mp4" type="video/mp4"></video>
-          <span>Acabado limpio</span>
+        <article class="machine-hero-card">
+          <img src="img/tools.jpg" alt="Máquinas Ga.Ma, tijeras y peines" />
+          <div><span>03</span><strong>Kit de barbero</strong></div>
         </article>
       </div>
     </section>
 
-    <section class="section estudio" id="estudio">
+    <section class="section estudio" id="estudio" data-bg="hero">
       <div class="section-head reveal">
         <p class="eyebrow">El estudio</p>
         <h2>Arte, ritmo y precisión en cada silla.</h2>
       </div>
       <div class="estudio-grid">
         <figure class="estudio-photo tilt reveal">
-          <img src="/img/work-04.jpg" alt="Diseño en mohicano en ELVAN BARBER'S" />
+          <img src="img/work-04.jpg" alt="Diseño en mohicano en ELVAN BARBER'S" />
         </figure>
         <div class="estudio-copy reveal">
           <p id="estudioCopy">ELVAN BARBER'S trabaja fades, diseños, barba, cortes de niño y platinado en Av. La Cultura, paradero San Juan, carril de subida.</p>
@@ -133,7 +188,7 @@
       </div>
     </section>
 
-    <section class="section cortes" id="cortes">
+    <section class="section cortes" id="cortes" data-bg="cut">
       <div class="section-head reveal">
         <p class="eyebrow">Haircut select</p>
         <h2>Elige el corte y mira cómo queda.</h2>
@@ -142,27 +197,52 @@
       <div class="cut-stage reveal">
         <aside class="cut-menu" id="cutMenu"></aside>
         <div class="cut-preview">
-          <img id="cutImage" src="/img/cortes/corte-clasico.jpg" alt="Vista previa del corte clásico" />
+          <img id="cutImage" src="img/cortes/corte-clasico.jpg" alt="Vista previa del corte clásico" />
           <div class="cut-flash" id="cutFlash"></div>
           <div class="cut-caption">
             <span id="cutTag">01 · CLÁSICO</span>
             <h3 id="cutName">Corte clásico</h3>
             <p id="cutDetail">Tijera, perfil limpio y acabado prolijo.</p>
-            <button class="btn btn-gold" type="button" id="cutBook">Reservar este corte</button>
+            <div class="cut-actions">
+              <button class="btn btn-gold" type="button" id="cutBook">Reservar este corte</button>
+              <a class="btn btn-ghost" id="cutPageLink" href="corte.html?id=clasico">Ver página del corte</a>
+            </div>
           </div>
+          <aside class="cut-qr" id="cutQrBox">
+            <button class="btn btn-gold qr-toggle" type="button" id="cutQrToggle">Mostrar QR</button>
+            <div class="qr-reveal" id="cutQrReveal" hidden>
+              <p>Escanea este corte</p>
+              <div id="cutQr" class="qr-box"></div>
+              <a id="cutQrLink" href="corte.html?id=clasico">Abrir página</a>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <section class="section promos" id="promos">
+    <section class="section qr-home" id="qrCortes" data-bg="cut">
+      <div class="section-head reveal">
+        <p class="eyebrow">QR de cada corte</p>
+        <h2>Escanea y abre la página de cada look.</h2>
+        <p class="section-sub">Cada código lleva a la página general de ese corte: foto, detalle y reserva directa.</p>
+      </div>
+      <div class="qr-grid" id="qrGrid"></div>
+      <div class="qr-home-actions">
+        <a class="btn btn-gold" href="qr.html">Ver todos los QR para imprimir</a>
+      </div>
+    </section>
+
+    <section class="section promos" id="promos" data-bg="clipper">
       <div class="section-head reveal">
         <p class="eyebrow">Promociones</p>
-        <h2>Entra por la promo. Sal ready.</h2>
+        <h2>Promo de cada corte y de cada servicio.</h2>
+        <p class="section-sub">Catálogo completo: fades, diseños, barba, niño, platinado, cejas y combos. El precio se confirma por WhatsApp.</p>
       </div>
+      <div class="promo-filters" id="promoFilters"></div>
       <div class="promo-grid" id="promoGrid"></div>
     </section>
 
-    <section class="section servicios" id="servicios">
+    <section class="section servicios" id="servicios" data-bg="clipper">
       <div class="section-head reveal">
         <p class="eyebrow">Carta</p>
         <h2>Elige el corte. Nosotros ponemos el pulso.</h2>
@@ -171,7 +251,7 @@
       <div class="service-grid" id="serviceGrid"></div>
     </section>
 
-    <section class="section galeria" id="galeria">
+    <section class="section galeria" id="galeria" data-bg="trim">
       <div class="section-head reveal">
         <p class="eyebrow">Trabajos reales</p>
         <h2>Lo que sale de la silla.</h2>
@@ -179,11 +259,11 @@
       <div class="gallery-grid" id="galleryGrid"></div>
     </section>
 
-    <section class="section reserva" id="reserva">
+    <section class="section reserva" id="reserva" data-bg="mix">
       <div class="section-head reveal">
-        <p class="eyebrow">Agenda WhatsApp</p>
+        <p class="eyebrow">Agenda WhatsApp · Meta</p>
         <h2>Una cita tan simple como un chat.</h2>
-        <p class="section-sub">Eliges corte, día y horario libre. El mensaje sale listo al WhatsApp del local.</p>
+        <p class="section-sub">Eliges promo o corte, día y horario libre. El mensaje sale al WhatsApp del local y, si Meta está vinculado, también llega la confirmación.</p>
       </div>
       <div class="booking chat-booking">
         <div class="wa-phone chat-phone">
@@ -195,7 +275,32 @@
       </div>
     </section>
 
-    <section class="section ubicacion" id="ubicacion">
+    <section class="section faq" id="faq" data-bg="mix">
+      <div class="section-head reveal">
+        <p class="eyebrow">Preguntas</p>
+        <h2>Todo claro antes de sentarte.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="reveal" open>
+          <summary>¿Cómo reservo?</summary>
+          <p>Elige el corte o la promo, el día y un horario libre. Se abre WhatsApp con el mensaje listo para ELVAN BARBER'S.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Los precios están en la web?</summary>
+          <p>Los precios se confirman por WhatsApp según el estilo y la promoción vigente. Así siempre ves el valor actualizado del local.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Atienden todos los días?</summary>
+          <p>Sí. El horario habitual es de 8:30 a.m. a 9:30 p.m. El CRM del local puede bloquear horas o días cuando haga falta.</p>
+        </details>
+        <details class="reveal">
+          <summary>¿Dónde están?</summary>
+          <p>Av. La Cultura, paradero San Juan, carril de subida, Prolongación Av. de la Cultura 197B, San Jerónimo, Cusco.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section ubicacion" id="ubicacion" data-bg="shop">
       <div class="section-head reveal">
         <p class="eyebrow">Visítanos</p>
         <h2 id="ubicacionTitulo">Paradero San Juan, carril de subida.</h2>
@@ -221,7 +326,7 @@
 
   <footer class="footer">
     <div class="footer-brand">
-      <img src="/img/logo.jpg" alt="" />
+      <img src="img/logo.jpg" alt="" />
       <div>
         <strong id="footerNombre">ELVAN BARBER'S</strong>
         <span id="footerSlogan">Art & Style · Cusco</span>
@@ -235,7 +340,7 @@
     </div>
   </footer>
 
-  <a class="wa-float" data-wa href="https://wa.me/51918976196" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+  <a class="wa-float" data-wa href="https://wa.me/51918976196?text=Hola%20ELVAN%20BARBER%27S%2C%20quiero%20reservar%20una%20cita." target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
 
   <div class="lightbox" id="lightbox" hidden>
     <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar">×</button>
@@ -243,6 +348,12 @@
     <p id="lightboxCap"></p>
   </div>
 
-  <script src="/js/main.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/three.min.js"></script>
+  <script src="js/GLTFLoader.js"></script>
+  <script src="js/chair3d.js"></script>
+  <script src="js/machines3d.js?v=real18"></script>
+  <script src="js/main.js?v=pages1"></script>
 </body>
 </html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELVAN BARBER'S</title>
+  <script>
+    (function () {
+      var host = location.hostname || "";
+      var parts = location.pathname.split("/").filter(Boolean);
+      var base = (/\.github\.io$/i.test(host) && parts[0] === "elvan-barbers") ? "/elvan-barbers" : "";
+      var rest = location.pathname.slice(base.length).replace(/\/$/, "") || "/";
+      if (rest === "/qr") {
+        location.replace(base + "/qr.html");
+        return;
+      }
+      var cut = rest.match(/^\/corte\/([a-z0-9-]+)$/i);
+      if (cut) {
+        location.replace(base + "/corte.html?id=" + encodeURIComponent(cut[1]));
+        return;
+      }
+      location.replace((base || "") + "/");
+    })();
+  </script>
+</head>
+<body>
+  <p>Abriendo ELVAN BARBER'S…</p>
+</body>
+</html>

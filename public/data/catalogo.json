@@ -1,0 +1,403 @@
+{
+  "ok": true,
+  "negocio": {
+    "nombre": "ELVAN BARBER'S",
+    "slogan": "Art & Style",
+    "frase": "Donde el ritmo se vuelve corte.",
+    "telefono": "918976196",
+    "telefonoIntl": "51918976196",
+    "whatsapp": "https://wa.me/51918976196",
+    "direccion": "Av. La Cultura, paradero San Juan, carril de subida",
+    "direccionLarga": "Paradero San Juan, Prolongación Av. de la Cultura 197B, San Jerónimo, Cusco",
+    "ciudad": "Cusco, Perú",
+    "horario": "Todos los días · 8:30 a.m. – 9:30 p.m.",
+    "instagram": "https://www.instagram.com/elvanbarbers",
+    "tiktok": "https://www.tiktok.com/@elvan.barbers",
+    "maps": "https://www.google.com/maps/search/?api=1&query=-13.545667,-71.891617",
+    "email": "elvanbarbers@gmail.com",
+    "coords": {
+      "lat": -13.545667,
+      "lng": -71.891617
+    }
+  },
+  "cortes": [
+    {
+      "id": "clasico",
+      "nombre": "Corte clásico",
+      "detalle": "Tijera, perfil limpio y acabado prolijo.",
+      "img": "/img/cortes/corte-clasico.jpg"
+    },
+    {
+      "id": "low-fade",
+      "nombre": "Low fade",
+      "detalle": "Degradado bajo, el más pedido en barberías del Perú.",
+      "img": "/img/cortes/corte-low-fade.jpg"
+    },
+    {
+      "id": "mid-fade",
+      "nombre": "Mid fade",
+      "detalle": "Degradado medio, contraste limpio y moderno.",
+      "img": "/img/cortes/corte-mid-fade.jpg"
+    },
+    {
+      "id": "high-fade",
+      "nombre": "High fade",
+      "detalle": "Skin fade alto, laterales muy limpios.",
+      "img": "/img/cortes/corte-high-fade.jpg"
+    },
+    {
+      "id": "burst-fade",
+      "nombre": "Burst fade",
+      "detalle": "Degradado en curva alrededor de la oreja.",
+      "img": "/img/cortes/corte-burst-fade.jpg"
+    },
+    {
+      "id": "mullet",
+      "nombre": "Mullet moderno",
+      "detalle": "Lados cortos y largo en la nuca.",
+      "img": "/img/cortes/corte-mullet.jpg"
+    },
+    {
+      "id": "mohicano",
+      "nombre": "Mohicano",
+      "detalle": "Cresta moderna con laterales degradados.",
+      "img": "/img/cortes/corte-mohicano.jpg"
+    },
+    {
+      "id": "crop",
+      "nombre": "Crop / mod cut",
+      "detalle": "Cerquillo corto, textura y lados limpios.",
+      "img": "/img/cortes/corte-crop.jpg"
+    },
+    {
+      "id": "texturizado",
+      "nombre": "Corte texturizado",
+      "detalle": "Capas cortas, acabado mate y movimiento.",
+      "img": "/img/cortes/corte-texturizado.jpg"
+    },
+    {
+      "id": "buzz",
+      "nombre": "Buzz cut",
+      "detalle": "Máquina pareja, rápido y de bajo mantenimiento.",
+      "img": "/img/cortes/corte-buzz.jpg"
+    },
+    {
+      "id": "diseno",
+      "nombre": "Fade con diseño",
+      "detalle": "Degradado con línea o freestyle en el lateral.",
+      "img": "/img/cortes/corte-diseno.jpg"
+    }
+  ],
+  "extras": [
+    {
+      "id": "barba",
+      "nombre": "Barba y perfilado",
+      "detalle": "Forma, líneas y acabado"
+    },
+    {
+      "id": "combo",
+      "nombre": "Corte + barba",
+      "detalle": "Look completo en una sola cita"
+    },
+    {
+      "id": "platinado",
+      "nombre": "Platinado / color",
+      "detalle": "Platinado global y cambios de look"
+    },
+    {
+      "id": "nino",
+      "nombre": "Corte niño",
+      "detalle": "Mullet clásico y estilos kids"
+    },
+    {
+      "id": "cejas",
+      "nombre": "Cejas",
+      "detalle": "Perfilado para un acabado nítido"
+    }
+  ],
+  "servicios": [
+    {
+      "id": "clasico",
+      "nombre": "Corte clásico",
+      "detalle": "Tijera, perfil limpio y acabado prolijo."
+    },
+    {
+      "id": "low-fade",
+      "nombre": "Low fade",
+      "detalle": "Degradado bajo, el más pedido en barberías del Perú."
+    },
+    {
+      "id": "mid-fade",
+      "nombre": "Mid fade",
+      "detalle": "Degradado medio, contraste limpio y moderno."
+    },
+    {
+      "id": "high-fade",
+      "nombre": "High fade",
+      "detalle": "Skin fade alto, laterales muy limpios."
+    },
+    {
+      "id": "burst-fade",
+      "nombre": "Burst fade",
+      "detalle": "Degradado en curva alrededor de la oreja."
+    },
+    {
+      "id": "mullet",
+      "nombre": "Mullet moderno",
+      "detalle": "Lados cortos y largo en la nuca."
+    },
+    {
+      "id": "mohicano",
+      "nombre": "Mohicano",
+      "detalle": "Cresta moderna con laterales degradados."
+    },
+    {
+      "id": "crop",
+      "nombre": "Crop / mod cut",
+      "detalle": "Cerquillo corto, textura y lados limpios."
+    },
+    {
+      "id": "texturizado",
+      "nombre": "Corte texturizado",
+      "detalle": "Capas cortas, acabado mate y movimiento."
+    },
+    {
+      "id": "buzz",
+      "nombre": "Buzz cut",
+      "detalle": "Máquina pareja, rápido y de bajo mantenimiento."
+    },
+    {
+      "id": "diseno",
+      "nombre": "Fade con diseño",
+      "detalle": "Degradado con línea o freestyle en el lateral."
+    },
+    {
+      "id": "barba",
+      "nombre": "Barba y perfilado",
+      "detalle": "Forma, líneas y acabado"
+    },
+    {
+      "id": "combo",
+      "nombre": "Corte + barba",
+      "detalle": "Look completo en una sola cita"
+    },
+    {
+      "id": "platinado",
+      "nombre": "Platinado / color",
+      "detalle": "Platinado global y cambios de look"
+    },
+    {
+      "id": "nino",
+      "nombre": "Corte niño",
+      "detalle": "Mullet clásico y estilos kids"
+    },
+    {
+      "id": "cejas",
+      "nombre": "Cejas",
+      "detalle": "Perfilado para un acabado nítido"
+    }
+  ],
+  "promociones": [
+    {
+      "id": "promo-diseno",
+      "titulo": "Diseño + fade",
+      "detalle": "Líneas, mohicano o freestyle con degradado. Confirma la promo vigente por WhatsApp.",
+      "etiqueta": "Promo TikTok",
+      "servicio": "Fade con diseño",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": true,
+      "activa": true
+    },
+    {
+      "id": "promo-nino",
+      "titulo": "Corte niño",
+      "detalle": "Mullet clásico y estilos kids. Pregunta la promoción del día para niños.",
+      "etiqueta": "Kids",
+      "servicio": "Corte niño",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": true,
+      "activa": true
+    },
+    {
+      "id": "promo-platinado",
+      "titulo": "Platinado global",
+      "detalle": "Cambio de look con acabado de estudio. Reserva y confirma el precio por WhatsApp.",
+      "etiqueta": "Color",
+      "servicio": "Platinado / color",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": true,
+      "activa": true
+    },
+    {
+      "id": "promo-clasico",
+      "titulo": "Corte clásico",
+      "detalle": "Tijera, perfil limpio y acabado prolijo. Promo de corte clásico según disponibilidad.",
+      "etiqueta": "Clásico",
+      "servicio": "Corte clásico",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-low-fade",
+      "titulo": "Low fade",
+      "detalle": "El degradado bajo más pedido. Reserva la promo y confirma el valor por WhatsApp.",
+      "etiqueta": "Fade",
+      "servicio": "Low fade",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": true,
+      "activa": true
+    },
+    {
+      "id": "promo-mid-fade",
+      "titulo": "Mid fade",
+      "detalle": "Degradado medio, contraste limpio y moderno. Pregunta la promo activa.",
+      "etiqueta": "Fade",
+      "servicio": "Mid fade",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-high-fade",
+      "titulo": "High fade",
+      "detalle": "Skin fade alto con laterales muy limpios. Confirma la promoción por WhatsApp.",
+      "etiqueta": "Fade",
+      "servicio": "High fade",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-burst-fade",
+      "titulo": "Burst fade",
+      "detalle": "Degradado en curva alrededor de la oreja. Reserva la promo del día.",
+      "etiqueta": "Fade",
+      "servicio": "Burst fade",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-mullet",
+      "titulo": "Mullet moderno",
+      "detalle": "Lados cortos y largo en la nuca. Pregunta la promo vigente de mullet.",
+      "etiqueta": "Estilo",
+      "servicio": "Mullet moderno",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-mohicano",
+      "titulo": "Mohicano",
+      "detalle": "Cresta moderna con laterales degradados. Confirma precio y promo por WhatsApp.",
+      "etiqueta": "Estilo",
+      "servicio": "Mohicano",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-crop",
+      "titulo": "Crop / mod cut",
+      "detalle": "Cerquillo corto, textura y lados limpios. Reserva la promo de crop.",
+      "etiqueta": "Textura",
+      "servicio": "Crop / mod cut",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-texturizado",
+      "titulo": "Corte texturizado",
+      "detalle": "Capas cortas, acabado mate y movimiento. Consulta la promo activa.",
+      "etiqueta": "Textura",
+      "servicio": "Corte texturizado",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-buzz",
+      "titulo": "Buzz cut",
+      "detalle": "Máquina pareja, rápido y de bajo mantenimiento. Pregunta la promo del día.",
+      "etiqueta": "Rápido",
+      "servicio": "Buzz cut",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-barba",
+      "titulo": "Barba y perfilado",
+      "detalle": "Forma, líneas y acabado de barba. Confirma la promo por WhatsApp.",
+      "etiqueta": "Barba",
+      "servicio": "Barba y perfilado",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    },
+    {
+      "id": "promo-combo",
+      "titulo": "Corte + barba",
+      "detalle": "Look completo en una sola cita. La promo combo se confirma por WhatsApp.",
+      "etiqueta": "Combo",
+      "servicio": "Corte + barba",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": true,
+      "activa": true
+    },
+    {
+      "id": "promo-cejas",
+      "titulo": "Cejas",
+      "detalle": "Perfilado para un acabado nítido. Pregunta si hay promo al reservar.",
+      "etiqueta": "Detalle",
+      "servicio": "Cejas",
+      "vigencia": "Consulta vigencia por WhatsApp",
+      "destacada": false,
+      "activa": true
+    }
+  ],
+  "agenda": {
+    "duracionMin": 40,
+    "dias": {
+      "0": {
+        "abierto": true,
+        "inicio": "08:30",
+        "fin": "21:30"
+      },
+      "1": {
+        "abierto": true,
+        "inicio": "08:30",
+        "fin": "21:30"
+      },
+      "2": {
+        "abierto": true,
+        "inicio": "08:30",
+        "fin": "21:30"
+      },
+      "3": {
+        "abierto": true,
+        "inicio": "08:30",
+        "fin": "21:30"
+      },
+      "4": {
+        "abierto": true,
+        "inicio": "08:30",
+        "fin": "21:30"
+      },
+      "5": {
+        "abierto": true,
+        "inicio": "08:30",
+        "fin": "21:30"
+      },
+      "6": {
+        "abierto": true,
+        "inicio": "08:30",
+        "fin": "21:30"
+      }
+    },
+    "bloqueos": []
+  }
+}

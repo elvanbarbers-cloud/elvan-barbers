@@ -2,15 +2,21 @@
   {
     "id": "promo-diseno",
     "titulo": "Diseño + fade",
-    "detalle": "Líneas, mohicano o freestyle con degradado. Consulta la promo vigente por WhatsApp.",
+    "detalle": "Líneas, mohicano o freestyle con degradado. Confirma la promo vigente por WhatsApp.",
     "etiqueta": "Promo TikTok",
+    "servicio": "Fade con diseño",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": true,
     "activa": true
   },
   {
     "id": "promo-nino",
     "titulo": "Corte niño",
-    "detalle": "Mullet clásico y estilos kids. Pregunta la promoción del día.",
+    "detalle": "Mullet clásico y estilos kids. Pregunta la promoción del día para niños.",
     "etiqueta": "Kids",
+    "servicio": "Corte niño",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": true,
     "activa": true
   },
   {
@@ -18,6 +24,139 @@
     "titulo": "Platinado global",
     "detalle": "Cambio de look con acabado de estudio. Reserva y confirma el precio por WhatsApp.",
     "etiqueta": "Color",
+    "servicio": "Platinado / color",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": true,
+    "activa": true
+  },
+  {
+    "id": "promo-clasico",
+    "titulo": "Corte clásico",
+    "detalle": "Tijera, perfil limpio y acabado prolijo. Promo de corte clásico según disponibilidad.",
+    "etiqueta": "Clásico",
+    "servicio": "Corte clásico",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-low-fade",
+    "titulo": "Low fade",
+    "detalle": "El degradado bajo más pedido. Reserva la promo y confirma el valor por WhatsApp.",
+    "etiqueta": "Fade",
+    "servicio": "Low fade",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": true,
+    "activa": true
+  },
+  {
+    "id": "promo-mid-fade",
+    "titulo": "Mid fade",
+    "detalle": "Degradado medio, contraste limpio y moderno. Pregunta la promo activa.",
+    "etiqueta": "Fade",
+    "servicio": "Mid fade",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-high-fade",
+    "titulo": "High fade",
+    "detalle": "Skin fade alto con laterales muy limpios. Confirma la promoción por WhatsApp.",
+    "etiqueta": "Fade",
+    "servicio": "High fade",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-burst-fade",
+    "titulo": "Burst fade",
+    "detalle": "Degradado en curva alrededor de la oreja. Reserva la promo del día.",
+    "etiqueta": "Fade",
+    "servicio": "Burst fade",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-mullet",
+    "titulo": "Mullet moderno",
+    "detalle": "Lados cortos y largo en la nuca. Pregunta la promo vigente de mullet.",
+    "etiqueta": "Estilo",
+    "servicio": "Mullet moderno",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-mohicano",
+    "titulo": "Mohicano",
+    "detalle": "Cresta moderna con laterales degradados. Confirma precio y promo por WhatsApp.",
+    "etiqueta": "Estilo",
+    "servicio": "Mohicano",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-crop",
+    "titulo": "Crop / mod cut",
+    "detalle": "Cerquillo corto, textura y lados limpios. Reserva la promo de crop.",
+    "etiqueta": "Textura",
+    "servicio": "Crop / mod cut",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-texturizado",
+    "titulo": "Corte texturizado",
+    "detalle": "Capas cortas, acabado mate y movimiento. Consulta la promo activa.",
+    "etiqueta": "Textura",
+    "servicio": "Corte texturizado",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-buzz",
+    "titulo": "Buzz cut",
+    "detalle": "Máquina pareja, rápido y de bajo mantenimiento. Pregunta la promo del día.",
+    "etiqueta": "Rápido",
+    "servicio": "Buzz cut",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-barba",
+    "titulo": "Barba y perfilado",
+    "detalle": "Forma, líneas y acabado de barba. Confirma la promo por WhatsApp.",
+    "etiqueta": "Barba",
+    "servicio": "Barba y perfilado",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
+    "activa": true
+  },
+  {
+    "id": "promo-combo",
+    "titulo": "Corte + barba",
+    "detalle": "Look completo en una sola cita. La promo combo se confirma por WhatsApp.",
+    "etiqueta": "Combo",
+    "servicio": "Corte + barba",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": true,
+    "activa": true
+  },
+  {
+    "id": "promo-cejas",
+    "titulo": "Cejas",
+    "detalle": "Perfilado para un acabado nítido. Pregunta si hay promo al reservar.",
+    "etiqueta": "Detalle",
+    "servicio": "Cejas",
+    "vigencia": "Consulta vigencia por WhatsApp",
+    "destacada": false,
     "activa": true
   }
 ]

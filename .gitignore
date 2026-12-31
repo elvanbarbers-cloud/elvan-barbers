@@ -2,6 +2,7 @@ node_modules/
 data/reservas.json
 data/admin.json
 data/agenda.json
+data/whatsapp.json
 .DS_Store
 *.log
 .env

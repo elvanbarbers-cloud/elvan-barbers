@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var host = location.hostname || "";
+      var first = (location.pathname.split("/").filter(Boolean)[0] || "");
+      var base = (/\.github\.io$/i.test(host) && first === "elvan-barbers") ? "/elvan-barbers/" : "/";
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <title>QR de cortes · ELVAN BARBER'S</title>
+  <meta name="theme-color" content="#070501" />
+  <link rel="icon" href="img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="page-qr">
+  <div class="bg-stage" aria-hidden="true">
+    <video class="bg-video on" muted loop playsinline autoplay poster="img/interior.jpg">
+      <source src="video/barber-4k.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-shade"></div>
+  </div>
+
+  <header class="nav scrolled">
+    <a href="./" class="nav-brand">
+      <img src="img/logo.jpg" alt="Logo ELVAN BARBER'S" />
+      <span>ELVAN <em>BARBER'S</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="./">Inicio</a>
+      <a href="./#cortes">Cortes</a>
+      <a href="./#reserva">Reserva</a>
+    </nav>
+    <button class="btn btn-gold nav-cta" type="button" id="printQr">Imprimir QR</button>
+  </header>
+
+  <main class="qr-page">
+    <div class="section-head">
+      <p class="eyebrow">Catálogo QR</p>
+      <h1>Escanea la página de cada corte.</h1>
+      <p class="section-sub">El QR general abre la web. Cada corte tiene su propia página para ver el look y reservar.</p>
+    </div>
+
+    <article class="qr-hero-card">
+      <div>
+        <p class="eyebrow">Página general</p>
+        <h2>ELVAN BARBER'S</h2>
+        <p>Escanea para abrir la web completa: cortes, promos, galería y reserva por WhatsApp.</p>
+        <small id="siteUrl"></small>
+      </div>
+      <div>
+        <button class="btn btn-gold qr-toggle" type="button" id="siteQrToggle">Mostrar QR</button>
+        <div class="qr-reveal" id="siteQrReveal" hidden>
+          <div id="siteQr" class="qr-box qr-box-lg"></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="qr-grid" id="qrPageGrid"></div>
+  </main>
+
+  <script src="js/site.js"></script>
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/qr-page.js"></script>
+</body>
+</html>

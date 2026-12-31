@@ -3,6 +3,7 @@ const panelView = document.getElementById("panelView");
 const loginForm = document.getElementById("loginForm");
 const loginMsg = document.getElementById("loginMsg");
 const dayNames = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const state = { reservas: [], promociones: [], clientes: [], whatsapp: null };
 
 async function api(url, options = {}) {
   const response = await fetch(url, {
@@ -21,6 +22,16 @@ function showPanel(email) {
   document.getElementById("adminEmail").textContent = email;
 }
 
+function showView(name) {
+  document.querySelectorAll(".side nav button").forEach((btn) => btn.classList.toggle("on", btn.dataset.view === name));
+  document.querySelectorAll(".view").forEach((panel) => panel.classList.toggle("on", panel.dataset.panel === name));
+}
+
+function waLink(telefono, texto) {
+  const phone = `51${String(telefono).replace(/\D/g, "").slice(-9)}`;
+  return `https://wa.me/${phone}${texto ? `?text=${encodeURIComponent(texto)}` : ""}`;
+}
+
 function renderStats(stats) {
   document.getElementById("stats").innerHTML = `
     <div><strong>${stats.reservas}</strong><span>Reservas</span></div>
@@ -34,8 +45,18 @@ function renderStats(stats) {
   `;
 }
 
-function renderReservas(reservas) {
+function filteredReservas() {
+  const q = document.getElementById("reservaBuscar").value.trim().toLowerCase();
+  const estado = document.getElementById("reservaEstado").value;
+  return state.reservas.filter((item) => {
+    const hay = `${item.nombre} ${item.telefono} ${item.servicio} ${item.promo || ""}`.toLowerCase();
+    return (!q || hay.includes(q)) && (!estado || item.estado === estado);
+  });
+}
+
+function renderReservas() {
   const body = document.getElementById("reservasBody");
+  const reservas = filteredReservas();
   body.innerHTML = reservas.map((item) => `
     <tr>
       <td>${item.nombre}<br>${item.telefono}</td>
@@ -49,9 +70,22 @@ function renderReservas(reservas) {
           `).join("")}
         </select>
       </td>
-      <td><a href="https://wa.me/51${String(item.telefono).replace(/\D/g, "").slice(-9)}" target="_blank" rel="noopener">WhatsApp</a></td>
+      <td>
+        <a href="${waLink(item.telefono, `Hola ${item.nombre}, te escribimos de ELVAN BARBER'S por tu cita del ${item.fecha} a las ${item.hora}.`)}" target="_blank" rel="noopener">WhatsApp</a>
+      </td>
     </tr>
-  `).join("") || `<tr><td colspan="6">Aún no hay reservas.</td></tr>`;
+  `).join("") || `<tr><td colspan="6">No hay reservas con ese filtro.</td></tr>`;
+}
+
+function renderHoy(lista) {
+  document.getElementById("hoyBody").innerHTML = (lista || []).map((item) => `
+    <tr>
+      <td>${item.hora}</td>
+      <td>${item.nombre}<br>${item.telefono}</td>
+      <td>${item.servicio}</td>
+      <td>${item.estado}</td>
+    </tr>
+  `).join("") || `<tr><td colspan="4">Hoy no hay citas.</td></tr>`;
 }
 
 function renderClientes(clientes) {
@@ -61,18 +95,23 @@ function renderClientes(clientes) {
       <td>${item.telefono}</td>
       <td>${item.citas}</td>
       <td>${item.ultima}</td>
+      <td><a href="${waLink(item.telefono, `Hola ${item.nombre}, te escribimos de ELVAN BARBER'S.`)}" target="_blank" rel="noopener">WhatsApp</a></td>
     </tr>
-  `).join("") || `<tr><td colspan="4">Aún no hay clientes.</td></tr>`;
+  `).join("") || `<tr><td colspan="5">Aún no hay clientes.</td></tr>`;
 }
 
 function renderPromos(promos) {
   document.getElementById("promoList").innerHTML = promos.map((promo) => `
     <div class="promo-item">
       <strong>${promo.titulo}</strong>
+      <p>${promo.etiqueta || "Promo"} · ${promo.servicio || "Sin servicio"} · ${promo.activa ? "Activa" : "Pausada"}</p>
       <p>${promo.detalle}</p>
-      <button type="button" data-promo="${promo.id}" data-activa="${promo.activa ? "0" : "1"}">
-        ${promo.activa ? "Pausar" : "Activar"}
-      </button>
+      <div class="row">
+        <button type="button" data-edit="${promo.id}">Editar</button>
+        <button type="button" data-promo="${promo.id}" data-activa="${promo.activa ? "0" : "1"}">${promo.activa ? "Pausar" : "Activar"}</button>
+        <button type="button" data-destacar="${promo.id}" data-destacada="${promo.destacada ? "0" : "1"}">${promo.destacada ? "Quitar destaque" : "Destacar"}</button>
+        <button type="button" data-borrar="${promo.id}">Eliminar</button>
+      </div>
     </div>
   `).join("");
 }
@@ -89,6 +128,22 @@ function renderNegocio(negocio) {
   form.ciudad.value = negocio.ciudad || "";
   form.instagram.value = negocio.instagram || "";
   form.tiktok.value = negocio.tiktok || "";
+}
+
+function renderWhatsApp(whatsapp) {
+  state.whatsapp = whatsapp;
+  const form = document.getElementById("whatsappForm");
+  form.activo.checked = Boolean(whatsapp.activo);
+  form.phoneNumberId.value = whatsapp.phoneNumberId || "";
+  form.wabaId.value = whatsapp.wabaId || "";
+  form.accessToken.value = "";
+  form.accessToken.placeholder = whatsapp.tokenSet ? "Token guardado. Déjalo vacío para no cambiarlo" : "Token de acceso de Meta";
+  form.verifyToken.value = whatsapp.verifyToken || "";
+  form.webhookUrl.value = whatsapp.webhookUrl || `${location.origin}/api/whatsapp/webhook`;
+  form.plantillaConfirmacion.value = whatsapp.plantillaConfirmacion || "";
+  form.plantillaRecordatorio.value = whatsapp.plantillaRecordatorio || "";
+  form.plantillaPromo.value = whatsapp.plantillaPromo || "";
+  document.getElementById("waStatus").textContent = whatsapp.activo ? "WhatsApp Meta: vinculado" : "WhatsApp Meta: pendiente";
 }
 
 function renderAgenda(agenda, disponiblesHoy) {
@@ -118,13 +173,29 @@ function renderAgenda(agenda, disponiblesHoy) {
 
 async function loadPanel() {
   const data = await api("/api/admin/resumen");
+  const wa = await api("/api/admin/whatsapp");
+  state.reservas = data.reservas || [];
+  state.promociones = data.promociones || [];
+  state.clientes = data.clientes || [];
   renderStats(data.stats);
-  renderReservas(data.reservas);
-  renderClientes(data.clientes);
-  renderPromos(data.promociones);
+  renderHoy(data.hoyLista);
+  renderReservas();
+  renderClientes(state.clientes);
+  renderPromos(state.promociones);
   renderAgenda(data.agenda, data.disponiblesHoy);
   renderNegocio(data.negocio);
+  renderWhatsApp(wa.whatsapp);
 }
+
+document.querySelector(".side nav").addEventListener("click", (event) => {
+  const btn = event.target.closest("[data-view]");
+  if (btn) showView(btn.dataset.view);
+});
+
+document.getElementById("togglePass").addEventListener("click", () => {
+  const input = document.getElementById("loginPassword");
+  input.type = input.type === "password" ? "text" : "password";
+});
 
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -148,6 +219,9 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
   await api("/api/admin/logout", { method: "POST" });
   location.reload();
 });
+
+document.getElementById("reservaBuscar").addEventListener("input", renderReservas);
+document.getElementById("reservaEstado").addEventListener("change", renderReservas);
 
 document.getElementById("reservasBody").addEventListener("change", async (event) => {
   const select = event.target.closest("select[data-id]");
@@ -179,26 +253,64 @@ document.getElementById("reservaForm").addEventListener("submit", async (event) 
 document.getElementById("promoForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
-  await api("/api/admin/promociones", {
-    method: "POST",
-    body: JSON.stringify({
-      titulo: form.titulo.value,
-      etiqueta: form.etiqueta.value,
-      detalle: form.detalle.value,
-    }),
-  });
+  const payload = {
+    titulo: form.titulo.value,
+    etiqueta: form.etiqueta.value,
+    servicio: form.servicio.value,
+    vigencia: form.vigencia.value,
+    detalle: form.detalle.value,
+    destacada: form.destacada.checked,
+  };
+  if (form.id.value) {
+    await api(`/api/admin/promociones/${form.id.value}`, { method: "PATCH", body: JSON.stringify(payload) });
+  } else {
+    await api("/api/admin/promociones", { method: "POST", body: JSON.stringify(payload) });
+  }
   form.reset();
+  form.id.value = "";
+  document.getElementById("promoSubmit").textContent = "Crear promoción";
   await loadPanel();
 });
 
 document.getElementById("promoList").addEventListener("click", async (event) => {
-  const btn = event.target.closest("[data-promo]");
-  if (!btn) return;
-  await api(`/api/admin/promociones/${btn.dataset.promo}`, {
-    method: "PATCH",
-    body: JSON.stringify({ activa: btn.dataset.activa === "1" }),
-  });
-  await loadPanel();
+  const edit = event.target.closest("[data-edit]");
+  if (edit) {
+    const promo = state.promociones.find((item) => item.id === edit.dataset.edit);
+    if (!promo) return;
+    const form = document.getElementById("promoForm");
+    form.id.value = promo.id;
+    form.titulo.value = promo.titulo || "";
+    form.etiqueta.value = promo.etiqueta || "";
+    form.servicio.value = promo.servicio || "";
+    form.vigencia.value = promo.vigencia || "";
+    form.detalle.value = promo.detalle || "";
+    form.destacada.checked = Boolean(promo.destacada);
+    document.getElementById("promoSubmit").textContent = "Guardar cambios";
+    return;
+  }
+  const pause = event.target.closest("[data-promo]");
+  if (pause) {
+    await api(`/api/admin/promociones/${pause.dataset.promo}`, {
+      method: "PATCH",
+      body: JSON.stringify({ activa: pause.dataset.activa === "1" }),
+    });
+    await loadPanel();
+    return;
+  }
+  const star = event.target.closest("[data-destacar]");
+  if (star) {
+    await api(`/api/admin/promociones/${star.dataset.destacar}`, {
+      method: "PATCH",
+      body: JSON.stringify({ destacada: star.dataset.destacada === "1" }),
+    });
+    await loadPanel();
+    return;
+  }
+  const borrar = event.target.closest("[data-borrar]");
+  if (borrar) {
+    await api(`/api/admin/promociones/${borrar.dataset.borrar}`, { method: "DELETE" });
+    await loadPanel();
+  }
 });
 
 document.getElementById("negocioForm").addEventListener("submit", async (event) => {
@@ -225,6 +337,65 @@ document.getElementById("negocioForm").addEventListener("submit", async (event) 
     msg.style.color = "#b7e0b0";
     msg.textContent = "Datos del local actualizados.";
     await loadPanel();
+  } catch (error) {
+    msg.style.color = "#f0a3a3";
+    msg.textContent = error.message;
+  }
+});
+
+document.getElementById("whatsappForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const msg = document.getElementById("whatsappMsg");
+  msg.textContent = "";
+  try {
+    await api("/api/admin/whatsapp", {
+      method: "PUT",
+      body: JSON.stringify({
+        activo: form.activo.checked,
+        phoneNumberId: form.phoneNumberId.value,
+        wabaId: form.wabaId.value,
+        accessToken: form.accessToken.value,
+        verifyToken: form.verifyToken.value,
+        plantillaConfirmacion: form.plantillaConfirmacion.value,
+        plantillaRecordatorio: form.plantillaRecordatorio.value,
+        plantillaPromo: form.plantillaPromo.value,
+      }),
+    });
+    msg.style.color = "#b7e0b0";
+    msg.textContent = "Vínculo de WhatsApp Meta guardado.";
+    await loadPanel();
+  } catch (error) {
+    msg.style.color = "#f0a3a3";
+    msg.textContent = error.message;
+  }
+});
+
+document.getElementById("probarMeta").addEventListener("click", async () => {
+  const msg = document.getElementById("whatsappMsg");
+  msg.textContent = "Probando conexión con Meta...";
+  try {
+    const data = await api("/api/admin/whatsapp/probar", { method: "POST", body: "{}" });
+    msg.style.color = "#b7e0b0";
+    msg.textContent = `Conectado: ${data.nombre || "WhatsApp"} · ${data.numero || ""}`;
+  } catch (error) {
+    msg.style.color = "#f0a3a3";
+    msg.textContent = error.message;
+  }
+});
+
+document.getElementById("enviarForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const msg = document.getElementById("whatsappMsg");
+  try {
+    await api("/api/admin/whatsapp/enviar", {
+      method: "POST",
+      body: JSON.stringify({ telefono: form.telefono.value, texto: form.texto.value }),
+    });
+    msg.style.color = "#b7e0b0";
+    msg.textContent = "Mensaje enviado por WhatsApp Meta.";
+    form.reset();
   } catch (error) {
     msg.style.color = "#f0a3a3";
     msg.textContent = error.message;

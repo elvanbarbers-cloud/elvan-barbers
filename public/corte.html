@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>
+    (function () {
+      var host = location.hostname || "";
+      var first = (location.pathname.split("/").filter(Boolean)[0] || "");
+      var base = (/\.github\.io$/i.test(host) && first === "elvan-barbers") ? "/elvan-barbers/" : "/";
+      document.write('<base href="' + base + '">');
+    })();
+  </script>
+  <title>Corte · ELVAN BARBER'S</title>
+  <meta name="theme-color" content="#070501" />
+  <link rel="icon" href="img/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/pages.css" />
+</head>
+<body class="page-cut">
+  <div class="bg-stage" aria-hidden="true">
+    <video class="bg-video on" muted loop playsinline autoplay poster="img/tools.jpg">
+      <source src="video/cut.mp4" type="video/mp4" />
+    </video>
+    <div class="bg-shade"></div>
+  </div>
+
+  <header class="nav scrolled">
+    <a href="./" class="nav-brand">
+      <img src="img/logo.jpg" alt="Logo ELVAN BARBER'S" />
+      <span>ELVAN <em>BARBER'S</em></span>
+    </a>
+    <nav class="nav-links">
+      <a href="./#cortes">Cortes</a>
+      <a href="qr.html">QR</a>
+      <a href="./#reserva">Reserva</a>
+    </nav>
+    <a class="btn btn-gold nav-cta" href="./#reserva">Reservar</a>
+  </header>
+
+  <main class="cut-page">
+    <p class="eyebrow">Página del corte</p>
+    <div class="cut-page-grid">
+      <figure class="cut-page-photo">
+        <img id="pageCutImg" src="img/cortes/corte-clasico.jpg" alt="" />
+      </figure>
+      <div class="cut-page-copy">
+        <p class="eyebrow" id="pageCutTag">01 · CLÁSICO</p>
+        <h1 id="pageCutName">Corte clásico</h1>
+        <p id="pageCutDetail">Tijera, perfil limpio y acabado prolijo.</p>
+        <div class="cut-page-actions">
+          <a class="btn btn-gold" id="pageCutBook" href="./#reserva">Reservar este corte</a>
+          <a class="btn btn-ghost" href="./#cortes">Ver todos los cortes</a>
+        </div>
+        <button class="btn btn-gold qr-toggle" type="button" id="pageQrToggle">Mostrar QR</button>
+        <aside class="page-qr-card qr-reveal" id="pageQrReveal" hidden>
+          <p>Escanea para abrir esta página</p>
+          <div id="pageCutQr" class="qr-box"></div>
+          <small id="pageCutUrl"></small>
+        </aside>
+      </div>
+    </div>
+    <section class="cut-page-more">
+      <h2>Otros cortes</h2>
+      <div class="cut-page-list" id="pageCutList"></div>
+    </section>
+  </main>
+
+  <script src="js/site.js"></script>
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/corte.js"></script>
+</body>
+</html>
