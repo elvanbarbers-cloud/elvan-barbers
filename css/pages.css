@@ -37,8 +37,12 @@
 
 @media (max-width: 820px) {
   .page-cut .nav-links, .page-qr .nav-links { display: none; }
+  .cut-page, .qr-page { padding: calc(var(--nav) + 18px) 16px 48px; }
+  .cut-page h1, .qr-page h1 { font-size: 30px; }
   .cut-page-grid, .qr-hero-card { grid-template-columns: 1fr; }
-  .cut-page-photo img { height: 420px; }
+  .cut-page-photo img { height: 280px; }
+  .qr-hero-card { padding: 16px; gap: 14px; }
+  .qr-hero-card h2 { font-size: 26px; }
 }
 @media print {
   .bg-stage, .nav, .btn { display: none !important; }
